@@ -1367,8 +1367,16 @@
   </style>
 
   <script>
-    /* Vercel: isi konfigurasi Firebase Web App Anda di sini (Firebase Console > Project settings > Your apps). */
-    window.FIREBASE_CONFIG = { apiKey: "", authDomain: "", projectId: "", storageBucket: "", messagingSenderId: "", appId: "" };
+    /* Vercel: konfigurasi Firebase Web App */
+    window.FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDT95clrzNq2gmanlKFil8sm62aKzWi-JY",
+      authDomain: "divaporto-3c3a6.firebaseapp.com",
+      projectId: "divaporto-3c3a6",
+      storageBucket: "divaporto-3c3a6.firebasestorage.app",
+      messagingSenderId: "230191717904",
+      appId: "1:230191717904:web:e9f536b7ebb1f786a13495",
+      measurementId: "G-WQ6FBXQPBK"
+    };
   </script>
   <!-- Animation libs: deferred; page stays fully visible if blocked -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -1683,7 +1691,8 @@ body::after { content:""; position:fixed; inset:0; z-index:150; pointer-events:n
 .hero-portrait-cutout {
   position: relative;
   z-index: 2;
-  height: 458px;
+  height: 550px;
+  margin-top: -102px;
   width: auto;
   max-width: 100%;
   object-fit: contain;
@@ -1692,11 +1701,12 @@ body::after { content:""; position:fixed; inset:0; z-index:150; pointer-events:n
   -webkit-mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 84%, transparent 100%);
   filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 22px rgba(255, 255, 255, 0.18));
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
 .hero-visual:hover .hero-portrait-cutout {
-  transform: translateY(-4px) scale(1.02);
+  transform: translateY(-4px) scale(1.018);
 }
 
 .hero-tools-orbit {
@@ -1706,42 +1716,133 @@ body::after { content:""; position:fixed; inset:0; z-index:150; pointer-events:n
   z-index: 4;
 }
 
+@keyframes toolFloatA {
+  0%, 100% { transform: translate3d(0, -6px, 0); }
+  50% { transform: translate3d(0, 7px, 0); }
+}
+
+@keyframes toolFloatB {
+  0%, 100% { transform: translate3d(0, 7px, 0); }
+  50% { transform: translate3d(0, -6px, 0); }
+}
+
 .float-badge {
   position: absolute;
   pointer-events: auto;
-  background: rgba(255, 255, 255, 0.96);
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  will-change: transform;
+}
+
+.float-pill-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   color: #06101E;
-  border: 1.5px solid #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  padding: 9px 15px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  box-shadow: 0 10px 28px rgba(6, 16, 30, 0.34), 0 0 18px rgba(255, 255, 255, 0.18), inset 0 1px 0 #FFFFFF;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease, box-shadow 0.45s ease;
+}
+
+.float-badge:hover .float-pill-inner {
+  transform: translateY(-3px) scale(1.045);
+  background: #FFFFFF;
+  box-shadow: 0 16px 34px rgba(6, 16, 30, 0.45), 0 0 26px rgba(255, 255, 255, 0.38);
+}
+
+.tool-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.dot-blue { background: #0284C7; box-shadow: 0 0 8px rgba(2, 132, 199, 0.55); }
+.dot-cyan { background: #0EA5E9; box-shadow: 0 0 8px rgba(14, 165, 233, 0.55); }
+.dot-purple { background: #4F46E5; box-shadow: 0 0 8px rgba(79, 70, 229, 0.5); }
+.dot-green { background: #059669; box-shadow: 0 0 8px rgba(5, 150, 105, 0.55); }
+
+.float-badge.top-left { top: 28px; left: 0; animation: toolFloatA 5.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) -0.8s infinite; }
+.float-badge.mid-left { top: 46%; left: -18px; animation: toolFloatB 6.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) -2.1s infinite; }
+.float-badge.bottom-left { bottom: 36px; left: 4px; animation: toolFloatA 6.0s cubic-bezier(0.45, 0.05, 0.55, 0.95) -3.4s infinite; }
+.float-badge.top-right { top: 40px; right: -4px; animation: toolFloatB 6.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) -1.5s infinite; }
+.float-badge.mid-right { top: 48%; right: -20px; animation: toolFloatA 5.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) -2.8s infinite; }
+.float-badge.bottom-right { bottom: 34px; right: 2px; animation: toolFloatB 6.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) -4.2s infinite; }
+
+.btn-owner-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   padding: 9px 14px;
   border-radius: 999px;
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  white-space: nowrap;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42), 0 0 18px rgba(255, 255, 255, 0.22);
-  transition: transform 0.28s ease, box-shadow 0.28s ease;
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  transition: var(--transition-smooth);
 }
 
-.float-badge:hover {
-  transform: translateY(-3px) scale(1.04);
-  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.5), 0 0 24px rgba(255, 255, 255, 0.4);
+.btn-owner-nav:hover {
+  background: #FFFFFF;
+  color: #06101E;
+  border-color: #FFFFFF;
+  box-shadow: 0 6px 18px rgba(255, 255, 255, 0.22);
 }
 
-.float-badge.top-left { top: 30px; left: 0; }
-.float-badge.mid-left { top: 47%; left: -18px; }
-.float-badge.bottom-left { bottom: 38px; left: 4px; }
-.float-badge.top-right { top: 42px; right: -4px; }
-.float-badge.mid-right { top: 49%; right: -20px; }
-.float-badge.bottom-right { bottom: 34px; right: 2px; }
+.btn-owner-nav.active {
+  background: rgba(16, 185, 129, 0.2);
+  border-color: rgba(110, 231, 183, 0.65);
+  color: #6EE7B7;
+}
 
-.badge-icon-blue { color: #0284C7; }
-.badge-icon-cyan { color: #0EA5E9; }
-.badge-icon-purple { color: #4F46E5; }
-.badge-icon-green { color: #059669; }
-
-/* Section-wide White Accents */
+/* Section-wide White Accents + Smooth Tech Strip Marquee */
 .tech-banner {
   border-top: 1px solid rgba(255, 255, 255, 0.16);
   border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+  padding: 16px 0;
+}
+
+.tech-marquee-viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.tech-marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 44px;
+  width: max-content;
+  animation: techMarquee 28s linear infinite;
+  will-change: transform;
+}
+
+.tech-banner:hover .tech-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes techMarquee {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.tech-strip-item {
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 0.3s ease;
 }
 
 .tech-strip-item:hover {
@@ -1824,7 +1925,8 @@ body::after { content:""; position:fixed; inset:0; z-index:150; pointer-events:n
     height: 250px;
   }
   .hero-portrait-cutout {
-    height: 350px;
+    height: 410px;
+    margin-top: -70px;
   }
   .hero-tools-orbit {
     position: static;
@@ -1837,6 +1939,9 @@ body::after { content:""; position:fixed; inset:0; z-index:150; pointer-events:n
   }
   .float-badge {
     position: static;
+    animation: none !important;
+  }
+  .float-pill-inner {
     font-size: 0.72rem;
     padding: 7px 12px;
   }
@@ -1868,6 +1973,13 @@ body::after { content:""; position:fixed; inset:0; z-index:150; pointer-events:n
       </nav>
 
       <div style="display: flex; align-items: center; gap: 10px;">
+        <button type="button" class="btn-owner-nav" id="ownerNavTrigger" title="Owner CRUD Access">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <rect x="5" y="11" width="14" height="10" rx="2" />
+            <path d="M8 11V7a4 4 0 1 1 8 0v4" />
+          </svg>
+          <span id="ownerNavLabel">Owner</span>
+        </button>
         <a href="#contact" class="btn-primary">Let's Talk</a>
         <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">
           <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -1941,37 +2053,45 @@ body::after { content:""; position:fixed; inset:0; z-index:150; pointer-events:n
 
         <div class="hero-tools-orbit">
           <div class="float-badge top-left">
-            <span class="badge-icon-blue"></span> Python · Pandas · Matplotlib
+            <span class="float-pill-inner"><span class="tool-dot dot-blue"></span> Python · Pandas · Matplotlib</span>
           </div>
           <div class="float-badge mid-left">
-            <span class="badge-icon-cyan"></span> SQL · PostgreSQL · MySQL
+            <span class="float-pill-inner"><span class="tool-dot dot-cyan"></span> SQL · PostgreSQL · MySQL</span>
           </div>
           <div class="float-badge bottom-left">
-            <span class="badge-icon-blue"></span> Gemini · Prophet · SARIMA
+            <span class="float-pill-inner"><span class="tool-dot dot-blue"></span> Gemini · Prophet · SARIMA</span>
           </div>
           <div class="float-badge top-right">
-            <span class="badge-icon-purple"></span> TensorFlow · MobileNetV2
+            <span class="float-pill-inner"><span class="tool-dot dot-purple"></span> TensorFlow · MobileNetV2</span>
           </div>
           <div class="float-badge mid-right">
-            <span class="badge-icon-green"></span> FastAPI · Next.js · Flutter
+            <span class="float-pill-inner"><span class="tool-dot dot-green"></span> FastAPI · Next.js · Flutter</span>
           </div>
           <div class="float-badge bottom-right">
-            <span class="badge-icon-blue"></span> Excel · EDA · SPSS
+            <span class="float-pill-inner"><span class="tool-dot dot-cyan"></span> Excel · EDA · SPSS</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- TECH STACK LOGO STRIP -->
+  <!-- TECH STACK LOGO STRIP (SMOOTH CONTINUOUS MARQUEE) -->
   <div class="tech-banner">
-    <div class="container tech-strip">
-      <div class="tech-strip-item">◈ PYTHON &amp; SQL</div>
-      <div class="tech-strip-item">◈ EDA &amp; VISUALIZATION</div>
-      <div class="tech-strip-item">◈ PROPHET &amp; SARIMA</div>
-      <div class="tech-strip-item">◈ TENSORFLOW / KERAS</div>
-      <div class="tech-strip-item">◈ GEMINI API</div>
-      <div class="tech-strip-item">◈ FASTAPI &amp; SUPABASE</div>
+    <div class="container tech-marquee-viewport">
+      <div class="tech-marquee-track">
+        <div class="tech-strip-item">◈ PYTHON &amp; SQL</div>
+        <div class="tech-strip-item">◈ EDA &amp; VISUALIZATION</div>
+        <div class="tech-strip-item">◈ PROPHET &amp; SARIMA</div>
+        <div class="tech-strip-item">◈ TENSORFLOW / KERAS</div>
+        <div class="tech-strip-item">◈ GEMINI API</div>
+        <div class="tech-strip-item">◈ FASTAPI &amp; SUPABASE</div>
+        <div class="tech-strip-item" aria-hidden="true">◈ PYTHON &amp; SQL</div>
+        <div class="tech-strip-item" aria-hidden="true">◈ EDA &amp; VISUALIZATION</div>
+        <div class="tech-strip-item" aria-hidden="true">◈ PROPHET &amp; SARIMA</div>
+        <div class="tech-strip-item" aria-hidden="true">◈ TENSORFLOW / KERAS</div>
+        <div class="tech-strip-item" aria-hidden="true">◈ GEMINI API</div>
+        <div class="tech-strip-item" aria-hidden="true">◈ FASTAPI &amp; SUPABASE</div>
+      </div>
     </div>
   </div>
 
@@ -1984,11 +2104,11 @@ body::after { content:""; position:fixed; inset:0; z-index:150; pointer-events:n
           <h3>Academic &amp; Career Focus</h3>
           <p class="sub">B.Eng. Information Systems — UNESA (2024 – 2028, expected)</p>
           <ul class="about-list">
-            <li><span></span> <strong>Target:</strong> Data Analyst or Data Science internship</li>
-            <li><span></span> <strong>Focus:</strong> Knowledge Data Discovery · GPA 3.71/4.00</li>
-            <li><span></span> <strong>Leadership:</strong> Capstone Team Leader (Asah) · Chief Executive, PIXCEL</li>
-            <li><span></span> <strong>Workflow:</strong> Data → EDA → Model → API → Dashboard</li>
-            <li><span></span> <strong>Languages:</strong> Indonesian (native) · English (Intermediate)</li>
+            <li><span style="color: var(--accent-cyan);">◈</span> <strong>Target:</strong> Data Analyst or Data Science internship</li>
+            <li><span style="color: var(--accent-cyan);">◈</span> <strong>Focus:</strong> Knowledge Data Discovery · GPA 3.71/4.00</li>
+            <li><span style="color: var(--accent-cyan);">◈</span> <strong>Leadership:</strong> Capstone Team Leader (Asah) · Chief Executive, PIXCEL</li>
+            <li><span style="color: var(--accent-cyan);">◈</span> <strong>Workflow:</strong> Data → EDA → Model → API → Dashboard</li>
+            <li><span style="color: var(--accent-cyan);">◈</span> <strong>Languages:</strong> Indonesian (native) · English (Intermediate)</li>
           </ul>
         </div>
       </div>
@@ -2288,31 +2408,13 @@ body::after { content:""; position:fixed; inset:0; z-index:150; pointer-events:n
   <div class="toast" id="toastMsg"></div>
 
   <!-- APPLICATION LOGIC + FIREBASE CLOUD STORAGE & GOOGLE OWNER AUTH -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import {
-      getAuth,
-      signInAnonymously,
-      signInWithCustomToken,
-      GoogleAuthProvider,
-      signInWithPopup,
-      signOut,
-      onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import {
-      getFirestore,
-      collection,
-      doc,
-      setDoc,
-      deleteDoc,
-      onSnapshot
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
+  <script>
     // Owner Google Email Whitelist (Update to your exact Gmail when deploying on Vercel)
     const OWNER_ALLOWED_EMAILS = [
       "febby.aulia.data@gmail.com",
       "febbyauliadivairdani@gmail.com",
-      "auliafebby143@gmail.com"
+      "auliafebby143@gmail.com",
+      "24051214157@mhs.unesa.ac.id"
     ];
 
     // Default Portfolio Seed Data — sourced from CV (Febby Aulia Diva Irdani)
@@ -2407,19 +2509,57 @@ body::after { content:""; position:fixed; inset:0; z-index:150; pointer-events:n
     let ownerEmailLabel = "";
     let pendingDelete = null;
 
-    // Firebase Instances
+    // Firebase Instances & Local Persistence
     let db = null;
     let auth = null;
+    let fbAuthApi = null;
+    let fbDbApi = null;
     let currentUser = null;
     const appId = typeof __app_id !== "undefined" ? __app_id : "febby-portfolio-default";
+    const LS_KEYS = {
+      projects: "diva_porto_projects_v1",
+      experiences: "diva_porto_experiences_v1",
+      skills: "diva_porto_skills_v1"
+    };
+
+    function loadLocalState() {
+      try {
+        const p = JSON.parse(localStorage.getItem(LS_KEYS.projects) || "null");
+        const e = JSON.parse(localStorage.getItem(LS_KEYS.experiences) || "null");
+        const s = JSON.parse(localStorage.getItem(LS_KEYS.skills) || "null");
+        if (Array.isArray(p) && p.length) projects = p;
+        if (Array.isArray(e) && e.length) experiences = e;
+        if (Array.isArray(s) && s.length) skills = s;
+      } catch (_) {}
+    }
+
+    function saveLocalState() {
+      try {
+        localStorage.setItem(LS_KEYS.projects, JSON.stringify(projects));
+        localStorage.setItem(LS_KEYS.experiences, JSON.stringify(experiences));
+        localStorage.setItem(LS_KEYS.skills, JSON.stringify(skills));
+      } catch (_) {}
+    }
+
+    window.resetLocalPortfolio = function () {
+      if (!isOwnerMode) return;
+      try {
+        Object.values(LS_KEYS).forEach(k => localStorage.removeItem(k));
+      } catch (_) {}
+      projects = [...DEFAULT_PROJECTS];
+      experiences = [...DEFAULT_EXPERIENCES];
+      skills = [...DEFAULT_SKILLS];
+      renderAll();
+      showToast("Data portofolio dikembalikan ke default CV.");
+    };
 
     // Seed-to-cloud: first owner write pushes all CV seed items so edits never hide the rest
     const seeded = new Set();
     async function ensureSeeded(col) {
-      if (seeded.has(col)) return;
+      if (seeded.has(col) || !db || !fbDbApi) return;
       seeded.add(col);
       const list = { portfolio_projects: projects, portfolio_experiences: experiences, portfolio_skills: skills }[col] || [];
-      for (const it of list) await setDoc(doc(db, "artifacts", appId, "public", "data", col, it.id), it);
+      for (const it of list) await fbDbApi.setDoc(fbDbApi.doc(db, "artifacts", appId, "public", "data", col, it.id), it);
     }
 
     // Utility: Toast Message
@@ -2470,6 +2610,8 @@ body::after { content:""; position:fixed; inset:0; z-index:150; pointer-events:n
       const addExpSlot = document.getElementById("addExpBtnSlot");
       const addSkillSlot = document.getElementById("addSkillBtnSlot");
       const triggerLabel = document.getElementById("ownerTriggerLabel");
+      const navTrigger = document.getElementById("ownerNavTrigger");
+      const navLabel = document.getElementById("ownerNavLabel");
 
       if (!isOwnerMode) {
         // Public recruiters/HRD see ZERO admin controls
@@ -2477,11 +2619,15 @@ body::after { content:""; position:fixed; inset:0; z-index:150; pointer-events:n
         addProjSlot.innerHTML = "";
         addExpSlot.innerHTML = "";
         addSkillSlot.innerHTML = "";
-        triggerLabel.textContent = "Owner";
+        if (triggerLabel) triggerLabel.textContent = "Owner";
+        if (navLabel) navLabel.textContent = "Owner";
+        if (navTrigger) navTrigger.classList.remove("active");
         return;
       }
 
-      triggerLabel.textContent = "Owner Active";
+      if (triggerLabel) triggerLabel.textContent = "Owner Active";
+      if (navLabel) navLabel.textContent = "CRUD Active";
+      if (navTrigger) navTrigger.classList.add("active");
       barSlot.innerHTML = `
         <div class="owner-bar">
           <div class="container owner-bar-inner">
@@ -2493,6 +2639,7 @@ body::after { content:""; position:fixed; inset:0; z-index:150; pointer-events:n
               <button type="button" class="btn-owner-sm" onclick="openProjectForm()">+ Project</button>
               <button type="button" class="btn-owner-sm" onclick="openExpForm()">+ Experience</button>
               <button type="button" class="btn-owner-sm" onclick="openSkillForm()">+ Skill</button>
+              <button type="button" class="btn-owner-sm" onclick="resetLocalPortfolio()" title="Reset ke data CV awal">Reset</button>
               <button type="button" class="btn-owner-logout" onclick="handleOwnerLogout()">Logout</button>
             </div>
           </div>
@@ -2680,23 +2827,25 @@ body::after { content:""; position:fixed; inset:0; z-index:150; pointer-events:n
     };
 
     // ==========================================================================
-    // CRUD OPERATIONS (OWNER ONLY + CLOUD FIRESTORE SYNC)
+    // CRUD OPERATIONS (OWNER ONLY + LOCALSTORAGE + CLOUD FIRESTORE SYNC)
     // ==========================================================================
     async function saveRecordToCloud(collectionName, id, data) {
-      if (!db || !currentUser || !isOwnerMode) return;
+      saveLocalState();
+      if (!db || !fbDbApi || !currentUser || !isOwnerMode) return;
       try {
         await ensureSeeded(collectionName);
-        await setDoc(doc(db, "artifacts", appId, "public", "data", collectionName, id), data);
+        await fbDbApi.setDoc(fbDbApi.doc(db, "artifacts", appId, "public", "data", collectionName, id), data);
       } catch (err) {
         console.warn("Cloud write skipped:", err);
       }
     }
 
     async function deleteRecordFromCloud(collectionName, id) {
-      if (!db || !currentUser || !isOwnerMode) return;
+      saveLocalState();
+      if (!db || !fbDbApi || !currentUser || !isOwnerMode) return;
       try {
         await ensureSeeded(collectionName);
-        await deleteDoc(doc(db, "artifacts", appId, "public", "data", collectionName, id));
+        await fbDbApi.deleteDoc(fbDbApi.doc(db, "artifacts", appId, "public", "data", collectionName, id));
       } catch (err) {
         console.warn("Cloud delete skipped:", err);
       }
@@ -2852,30 +3001,34 @@ body::after { content:""; position:fixed; inset:0; z-index:150; pointer-events:n
     // ==========================================================================
     // OWNER AUTHENTICATION (GOOGLE SIGN-IN + PREVIEW SANDBOX DEMO TOGGLE)
     // ==========================================================================
-    document.getElementById("ownerLoginTrigger").addEventListener("click", () => {
+    function handleOwnerTrigger() {
       if (isOwnerMode) {
-        showToast("You are already signed in as Owner.");
+        showToast("Owner CRUD Mode aktif — gunakan tombol + Project / + Experience / + Skill atau ikon edit/hapus pada kartu.");
         return;
       }
       openModal("ownerLoginModal");
-    });
+    }
+
+    document.getElementById("ownerLoginTrigger").addEventListener("click", handleOwnerTrigger);
+    const ownerNavBtn = document.getElementById("ownerNavTrigger");
+    if (ownerNavBtn) ownerNavBtn.addEventListener("click", handleOwnerTrigger);
 
     document.getElementById("demoOwnerBtn").addEventListener("click", () => {
       isOwnerMode = true;
-      ownerEmailLabel = "Febby (Preview Owner Mode)";
+      ownerEmailLabel = "Diva (Local Owner Mode)";
       closeModal("ownerLoginModal");
       renderAll();
       showToast("Owner CRUD Mode enabled!");
     });
 
     document.getElementById("googleSignInBtn").addEventListener("click", async () => {
-      if (!auth) {
-        showToast("Firebase Auth not configured in sandbox — use Test Owner Mode below or deploy on Vercel with Firebase.");
+      if (!auth || !fbAuthApi) {
+        showToast("Firebase Auth belum siap atau dibuka via file:// — gunakan Test Owner CRUD Mode di bawah atau buka via domain Vercel/HTTPS.");
         return;
       }
       try {
-        const provider = new GoogleAuthProvider();
-        const result = await signInWithPopup(auth, provider);
+        const provider = new fbAuthApi.GoogleAuthProvider();
+        const result = await fbAuthApi.signInWithPopup(auth, provider);
         const email = (result.user.email || "").toLowerCase();
         if (OWNER_ALLOWED_EMAILS.includes(email)) {
           isOwnerMode = true;
@@ -2884,22 +3037,22 @@ body::after { content:""; position:fixed; inset:0; z-index:150; pointer-events:n
           renderAll();
           showToast("Welcome back, " + email);
         } else {
-          await signOut(auth);
-          showToast("Access denied: Unauthorized Google account.");
+          await fbAuthApi.signOut(auth);
+          showToast("Access denied: Unauthorized Google account (" + email + ").");
         }
       } catch (err) {
         console.error(err);
-        showToast("Google Sign-In popup closed or domain not yet authorized in Firebase.");
+        showToast("Google Sign-In dibatalkan atau domain belum diizinkan di Firebase Authentication.");
       }
     });
 
     window.handleOwnerLogout = async function () {
       isOwnerMode = false;
       ownerEmailLabel = "";
-      if (auth && auth.currentUser && !auth.currentUser.isAnonymous) {
+      if (auth && fbAuthApi && auth.currentUser && !auth.currentUser.isAnonymous) {
         try {
-          await signOut(auth);
-          await signInAnonymously(auth);
+          await fbAuthApi.signOut(auth);
+          await fbAuthApi.signInAnonymously(auth);
         } catch (e) {
           console.warn(e);
         }
@@ -2908,26 +3061,37 @@ body::after { content:""; position:fixed; inset:0; z-index:150; pointer-events:n
       showToast("Logged out. Returned to public view.");
     };
 
-    // Initialize Firebase & Firestore Real-Time Listeners
+    // Initialize Firebase & Firestore Real-Time Listeners (Dynamic ESM import so file:// & offline always work)
     async function initFirebase() {
       try {
         const firebaseConfig = (window.FIREBASE_CONFIG && window.FIREBASE_CONFIG.apiKey)
           ? window.FIREBASE_CONFIG
           : (typeof __firebase_config !== "undefined" && __firebase_config ? JSON.parse(__firebase_config) : null);
-        if (!firebaseConfig) return;
+        if (!firebaseConfig || !firebaseConfig.apiKey) return;
+
+        const isLocalPreview = location.protocol === "file:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
         const demoBtn = document.getElementById("demoOwnerBtn");
-        if (demoBtn) demoBtn.parentElement.style.display = "none"; // demo mode only when Firebase is absent
-        const app = initializeApp(firebaseConfig);
-        auth = getAuth(app);
-        db = getFirestore(app);
+        if (demoBtn && !isLocalPreview) demoBtn.parentElement.style.display = "none";
+
+        const [appMod, authMod, fsMod] = await Promise.all([
+          import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
+          import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"),
+          import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
+        ]);
+
+        fbAuthApi = authMod;
+        fbDbApi = fsMod;
+        const app = appMod.initializeApp(firebaseConfig);
+        auth = authMod.getAuth(app);
+        db = fsMod.getFirestore(app);
 
         if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
+          await authMod.signInWithCustomToken(auth, __initial_auth_token);
         } else {
-          await signInAnonymously(auth).catch(() => {});
+          await authMod.signInAnonymously(auth).catch(() => {});
         }
 
-        onAuthStateChanged(auth, (user) => {
+        authMod.onAuthStateChanged(auth, (user) => {
           currentUser = user;
           if (user && !user.isAnonymous && user.email && user.emailVerified !== false && OWNER_ALLOWED_EMAILS.includes(user.email.toLowerCase())) {
             isOwnerMode = true;
@@ -2935,34 +3099,42 @@ body::after { content:""; position:fixed; inset:0; z-index:150; pointer-events:n
             renderAll();
           }
 
-          if (window.__subbed) return; window.__subbed = true;
-          onSnapshot(
-            collection(db, "artifacts", appId, "public", "data", "portfolio_projects"),
+          if (window.__subbed) return;
+          window.__subbed = true;
+
+          fsMod.onSnapshot(
+            fsMod.collection(db, "artifacts", appId, "public", "data", "portfolio_projects"),
             (snap) => {
               if (!snap.empty) {
-                seeded.add("portfolio_projects"); projects = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                seeded.add("portfolio_projects");
+                projects = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                saveLocalState();
                 renderProjects();
               }
             },
             (err) => console.warn("Projects listener:", err)
           );
 
-          onSnapshot(
-            collection(db, "artifacts", appId, "public", "data", "portfolio_experiences"),
+          fsMod.onSnapshot(
+            fsMod.collection(db, "artifacts", appId, "public", "data", "portfolio_experiences"),
             (snap) => {
               if (!snap.empty) {
-                seeded.add("portfolio_experiences"); experiences = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                seeded.add("portfolio_experiences");
+                experiences = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                saveLocalState();
                 renderExperiences();
               }
             },
             (err) => console.warn("Experiences listener:", err)
           );
 
-          onSnapshot(
-            collection(db, "artifacts", appId, "public", "data", "portfolio_skills"),
+          fsMod.onSnapshot(
+            fsMod.collection(db, "artifacts", appId, "public", "data", "portfolio_skills"),
             (snap) => {
               if (!snap.empty) {
-                seeded.add("portfolio_skills"); skills = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                seeded.add("portfolio_skills");
+                skills = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                saveLocalState();
                 renderSkills();
               }
             },
@@ -2975,6 +3147,7 @@ body::after { content:""; position:fixed; inset:0; z-index:150; pointer-events:n
     }
 
     // Initial Render
+    loadLocalState();
     renderAll();
     initFirebase();
   </script>
@@ -3136,11 +3309,6 @@ body::after { content:""; position:fixed; inset:0; z-index:150; pointer-events:n
         g.to($("span", d), { y: -16, rotation: "+=8", duration: 3.2 + Math.random() * 2, ease: "sine.inOut", yoyo: true, repeat: -1 });
       });
       g.to(".concentric-ring", { y: -50, ease: "none", scrollTrigger: { trigger: "#about", start: "top bottom", end: "bottom top", scrub: true } });
-      if (matchMedia("(min-width: 641px)").matches) {
-        $$(".hero-tools-orbit .float-badge").forEach(function (b, idx) {
-          g.to(b, { y: idx % 2 === 0 ? -9 : 9, duration: 2.4 + (idx * 0.3), ease: "sine.inOut", yoyo: true, repeat: -1 });
-        });
-      }
       g.to(".hero-visual", { y: -40, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
 
       // --- Scroll reveals (static + dynamic) ---
