@@ -829,12 +829,67 @@
     }
 
     .project-preview {
-      height: 195px;
-      background: linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 100%);
-      padding: 16px;
+      height: 205px;
+      background: linear-gradient(135deg, #06101E 0%, #0E213D 100%);
+      padding: 0;
       position: relative;
       overflow: hidden;
       cursor: pointer;
+    }
+
+    .project-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .project-card:hover .project-thumb {
+      transform: scale(1.06);
+    }
+
+    .project-preview-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(6, 16, 30, 0.08) 0%, rgba(6, 16, 30, 0.25) 60%, rgba(6, 16, 30, 0.78) 100%);
+      pointer-events: none;
+    }
+
+    .project-preview-badges {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .proj-cat-pill {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      background: rgba(6, 16, 30, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .proj-kpi-pill {
+      font-size: 0.69rem;
+      font-weight: 800;
+      color: #06101E;
+      background: rgba(255, 255, 255, 0.94);
+      padding: 4px 10px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
     }
 
     .mini-dash {
@@ -1494,7 +1549,40 @@ body::after { content:""; position:fixed; inset:0; z-index:150; pointer-events:n
 
 @media (max-width: 768px) {
   .deco-rings { width:380px; height:380px; right:-160px; } .deco-sq, .deco-tri { display:none; }
-  .nav-links { background: rgba(6,16,30,.96); backdrop-filter: blur(18px); }
+  .navbar-inner { height: 70px; gap: 10px; }
+  .brand { font-size: 1rem; gap: 8px; min-width: 0; }
+  .brand-badge { width: 34px; height: 34px; font-size: 0.9rem; flex-shrink: 0; }
+  .btn-owner-nav { padding: 7px 11px; font-size: 0.74rem; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-height: calc(100dvh - 70px);
+    overflow-y: auto;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 14px 20px 22px;
+    gap: 4px;
+    z-index: 95;
+    background: rgba(6, 16, 30, 0.98);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65);
+  }
+  .nav-links.open { display: flex; }
+  .nav-link {
+    display: block;
+    width: 100%;
+    padding: 12px 10px;
+    font-size: 0.95rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .nav-link:last-child { border-bottom: none; }
+  .nav-link::after, .nav-link.active::before { display: none; }
   .exp-card::after { left:-7px; }
 }
 
@@ -1958,7 +2046,7 @@ body::after { content:""; position:fixed; inset:0; z-index:150; pointer-events:n
   <header class="navbar">
     <div class="container navbar-inner">
       <a href="#home" class="brand">
-        <span class="brand-badge">DD</span>
+        <span class="brand-badge">DA</span>
         <span>Diva <span class="brand-data-accent">Analytics</span></span>
       </a>
 
@@ -2213,10 +2301,10 @@ body::after { content:""; position:fixed; inset:0; z-index:150; pointer-events:n
         <p>Seeking a Data Analyst or Data Science internship. Based in Surabaya, East Java, Indonesia — open to collaborations in analytics and applied AI.</p>
         <div class="contact-cards">
           <button type="button" onclick="copyEmail()" class="contact-pill">
-            <span>✉️</span> auliafebby143@gmail.com (click to copy)
+            <span></span> auliafebby143@gmail.com (click to copy)
           </button>
           <a href="https://www.linkedin.com/in/fadivardn" target="_blank" rel="noopener" class="contact-pill">
-            <span>💼</span> LinkedIn Profile
+            <span></span> LinkedIn Profile
           </a>
           </div>
       </div>
@@ -2302,6 +2390,10 @@ body::after { content:""; position:fixed; inset:0; z-index:150; pointer-events:n
         <div class="form-group">
           <label>Tech Stack (comma-separated) *</label>
           <input type="text" id="projTagsInput" class="form-control" required placeholder="Python, XGBoost, SQL, Streamlit" />
+        </div>
+        <div class="form-group">
+          <label>Preview Image URL / Path (optional)</label>
+          <input type="text" id="projImageInput" class="form-control" placeholder="e.g., proj-bakso.jpg or https://..." />
         </div>
         <div class="form-group">
           <label>Business Problem *</label>
@@ -2421,6 +2513,7 @@ body::after { content:""; position:fixed; inset:0; z-index:150; pointer-events:n
     const OWNER_PLACEHOLDER = null;
     const DEFAULT_PROJECTS = [
       { id: "proj-1", title: "Bakso Lintang Smart Stock & Business Intelligence", category: "BI & Operations",
+        image: "proj-bakso.jpg",
         subtitle: "Gemini-powered sales forecasting & shopping-list pipeline for an F&B SME",
         tags: ["Gemini API", "Supabase", "Prophet/SARIMA", "Next.js"], kpi: "7-day forecast", bars: [42, 58, 51, 74, 69, 92],
         problem: "An F&B SME needs to know how much of each ingredient to buy every day. The owner needed per-menu sales forecasts and a ready shopping list instead of manual estimates.",
@@ -2428,6 +2521,7 @@ body::after { content:""; position:fixed; inset:0; z-index:150; pointer-events:n
         impact: "Forecasts per-menu sales for the next 7 days and converts them with nightly stock input into a net market shopping list, ready by 04:00 for kitchen staff. Fallback logic (24-hour cached AI data, Moving Average when history is under 28 days) keeps recommendations flowing during failures; QA/UAT covered corrupted CSV, API quota exhaustion, and cold-start scenarios.",
         github: "", demo: "" },
       { id: "proj-2", title: "JagaTani: Rice & Maize Disease Detection", category: "Machine Learning",
+        image: "proj-jagatani.jpg",
         subtitle: "MobileNetV2 transfer learning • FastAPI • Flutter mobile app",
         tags: ["TensorFlow/Keras", "MobileNetV2", "FastAPI", "Flutter"], kpi: "8,000+ images", bars: [55, 70, 62, 84, 78, 90],
         problem: "Farmers in Desa Jarak, Kediri need a fast way to identify rice and maize leaf diseases from photos and get treatment guidance (Community Impact Project, Unesatechquest x Yayasan Sagasitas Indonesia).",
@@ -2435,6 +2529,7 @@ body::after { content:""; position:fixed; inset:0; z-index:150; pointer-events:n
         impact: "The model is served through a FastAPI REST API that returns disease label, confidence score, and model version to a Flutter mobile app. Field survey and interview data were analyzed to define system requirements.",
         github: "", demo: "" },
       { id: "proj-3", title: "Smart Village Website", category: "Web",
+        image: "proj-village.jpg",
         subtitle: "Responsive MySQL-backed village website • Best 1 Final Project",
         tags: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"], kpi: "Best 1 Final Project", bars: [48, 60, 72, 66, 80, 86],
         problem: "A village needed a clear, responsive website with dynamic, database-backed content (Final Project, Applied ICT Program PRODISTIK, ITS).",
@@ -2442,6 +2537,7 @@ body::after { content:""; position:fixed; inset:0; z-index:150; pointer-events:n
         impact: "Awarded Best 1 Final Project (PRODISTIK, Feb 2024) for design consistency and usability.",
         github: "", demo: "" },
       { id: "proj-4", title: "PIXCEL Excel Training & Evaluation Analytics", category: "BI & Operations",
+        image: "proj-pixcel.jpg",
         subtitle: "561 participants • 333 certified graduates • +9.19 avg post-test gain",
         tags: ["Microsoft Excel", "Data Evaluation", "KPI Tracking"], kpi: "+9.19 avg gain", bars: [52, 61, 70, 78, 84, 87],
         problem: "Engineering students needed structured basic-to-intermediate Microsoft Excel training, and organizers needed measurable tracking of learning outcomes across hundreds of participants.",
@@ -2449,6 +2545,7 @@ body::after { content:""; position:fixed; inset:0; z-index:150; pointer-events:n
         impact: "Onboarded 561 participants, produced 333 certified graduates, and raised average post-test scores from 78.15 to 87.34 (+9.19 points, approx. 11.8%).",
         github: "", demo: "" },
       { id: "proj-5", title: "EFASCO Centralized Registration & Roster System", category: "BI & Operations",
+        image: "proj-efasco.jpg",
         subtitle: "~100 participants • 3 sports categories • 100% verification accuracy",
         tags: ["Microsoft Excel", "Data Administration", "Roster Verification"], kpi: "100% accuracy", bars: [64, 72, 79, 86, 94, 100],
         problem: "Managing athlete registration, compliance checks, and roster eligibility across multiple sports categories at EFASCO (Dekan Cup, BEM FT UNESA) risked duplicate entries and manual errors.",
@@ -2456,6 +2553,7 @@ body::after { content:""; position:fixed; inset:0; z-index:150; pointer-events:n
         impact: "Eliminated duplicate entries and achieved 100% accuracy in registration verification, compliance, and roster eligibility for ~100 participants.",
         github: "", demo: "" },
       { id: "proj-6", title: "PKKMB Real-Time Budget & Audit Tracking", category: "BI & Operations",
+        image: "proj-pkkmb.jpg",
         subtitle: "Structured digital financial records • 100% accuracy • Audit report",
         tags: ["Expense Tracking", "Financial Reporting", "Audit"], kpi: "100% audit accuracy", bars: [58, 69, 75, 83, 91, 100],
         problem: "A faculty-wide orientation program (PKKMB FT UNESA 2025) required transparent real-time expense tracking and structured financial records ready for faculty advisor review.",
@@ -2463,6 +2561,7 @@ body::after { content:""; position:fixed; inset:0; z-index:150; pointer-events:n
         impact: "Handled funds with 100% accuracy and presented the end-of-event financial audit report to faculty advisors.",
         github: "", demo: "" },
       { id: "proj-7", title: "Web Design & Digital Media Contest Entry", category: "Web",
+        image: "proj-contest.jpg",
         subtitle: "3rd Place • TV9 x XL Axiata East Java Contest",
         tags: ["Web Design", "Layout", "Digital Media"], kpi: "3rd Place", bars: [46, 58, 67, 75, 82, 90],
         problem: "Competed in the East Java Islamic Boarding Schools YouTube Creator and Web Design Contest (TV9 x XL Axiata, Sep 2023) requiring a cohesive web design and digital media showcase.",
@@ -2686,8 +2785,14 @@ body::after { content:""; position:fixed; inset:0; z-index:150; pointer-events:n
       const metricProjEl = document.getElementById("metricProjCount");
       if (metricProjEl) metricProjEl.textContent = projects.length + "+";
 
+      const fallbackImg = (cat) => ({
+        "Machine Learning": "proj-jagatani.jpg",
+        "Web": "proj-village.jpg",
+        "BI & Operations": "proj-bakso.jpg"
+      }[cat] || "proj-bakso.jpg");
+
       grid.innerHTML = filtered.map(proj => {
-        const bars = Array.isArray(proj.bars) && proj.bars.length ? proj.bars : [55, 72, 64, 88, 79, 92];
+        const imgSrc = proj.image || fallbackImg(proj.category);
         return `
           <article class="project-card">
             ${isOwnerMode ? `
@@ -2698,19 +2803,17 @@ body::after { content:""; position:fixed; inset:0; z-index:150; pointer-events:n
             ` : ""}
 
             <div class="project-preview" onclick="openCaseStudy('${proj.id}')">
-              <div class="mini-dash">
-                <div class="mini-dash-head">
-                  <div class="mini-dots"><span></span><span></span><span></span></div>
-                  <span class="mini-kpi">${escapeHtml(proj.kpi || proj.category)}</span>
-                </div>
-                <div style="font-size: 0.72rem; font-weight: 700; color: #334155; margin-top: 6px;">
-                  ${escapeHtml(proj.category)} • Model &amp; KPI Overview
-                </div>
-                <div class="mini-bars">
-                  ${bars.map((val, idx) => `
-                    <div class="mini-bar ${idx % 3 === 1 ? 'alt' : idx % 3 === 2 ? 'muted' : ''}" style="height: ${Math.max(22, Math.min(100, val))}%;"></div>
-                  `).join("")}
-                </div>
+              <img
+                src="${escapeHtml(imgSrc)}"
+                alt="${escapeHtml(proj.title)}"
+                class="project-thumb"
+                loading="lazy"
+                onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${fallbackImg(proj.category)}';}"
+              />
+              <div class="project-preview-scrim" aria-hidden="true"></div>
+              <div class="project-preview-badges">
+                <span class="proj-cat-pill">${escapeHtml(proj.category)}</span>
+                <span class="proj-kpi-pill">${escapeHtml(proj.kpi || proj.category)}</span>
               </div>
             </div>
 
@@ -2861,6 +2964,7 @@ body::after { content:""; position:fixed; inset:0; z-index:150; pointer-events:n
       document.getElementById("projCategoryInput").value = existing ? existing.category : "Machine Learning";
       document.getElementById("projSubInput").value = existing ? existing.subtitle : "";
       document.getElementById("projTagsInput").value = existing ? (existing.tags || []).join(", ") : "";
+      document.getElementById("projImageInput").value = existing ? (existing.image || "") : "";
       document.getElementById("projProblemInput").value = existing ? existing.problem : "";
       document.getElementById("projMethodInput").value = existing ? existing.method : "";
       document.getElementById("projImpactInput").value = existing ? existing.impact : "";
@@ -2880,6 +2984,7 @@ body::after { content:""; position:fixed; inset:0; z-index:150; pointer-events:n
         category: document.getElementById("projCategoryInput").value,
         subtitle: document.getElementById("projSubInput").value.trim(),
         tags,
+        image: document.getElementById("projImageInput").value.trim(),
         kpi: tags[0] || "Data App",
         bars: [52, 76, 68, 90, 82, 95],
         problem: document.getElementById("projProblemInput").value.trim(),
